@@ -3,6 +3,18 @@
 Short ADRs for decisions made autonomously during development, per the project brief's
 "choose the reasonable option and document it" rule. Newest first.
 
+## ADR-037: compose ports bind to 127.0.0.1 by default
+
+- **Context:** `docker-compose.yml` published 11434 (Ollama), 8000 (API) and 3000
+  (web) on every interface, so anyone on the same LAN could reach an Ollama instance
+  and an API with no authentication while Vigía was running.
+- **Decision:** ports are published on `${VIGIA_BIND_HOST:-127.0.0.1}`. Containers
+  still talk to each other over the compose network (`ollama:11434`), and the browser
+  reaches the API on `localhost:8000`, so nothing changes on the same machine.
+- **Consequence:** reaching Vigía from another device needs `VIGIA_BIND_HOST=0.0.0.0`
+  and a `NEXT_PUBLIC_API_URL` that device can resolve, which was already needed
+  before this change.
+
 ## ADR-036: the API container runs migrations on start
 
 - **Context:** writing Phase 9's Quickstart section meant actually re-reading

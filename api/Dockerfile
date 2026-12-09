@@ -1,6 +1,6 @@
 FROM golang:1.25-alpine AS tools
 
-RUN go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest
+RUN go install -v github.com/projectdiscovery/subfinder/v2/cmd/subfinder@v2.16.0
 
 FROM python:3.12-slim AS base
 
